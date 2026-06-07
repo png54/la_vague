@@ -1,182 +1,152 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>La Vague | Restaurant de la Mer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Vague — Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
-      --deep-ocean: #010a1a;
-      --ocean-mid: #03102e;
-      --ocean-light: #062255;
+      --deep-ocean: #020d2e;
+      --ocean-mid: #041a5e;
+      --ocean-light: #0a3a8f;
       --glow-blue: #1a6fd4;
       --neon-blue: #3ab4f2;
-      --neon-blue-dark: #1a8fd4;
       --neon-white: #e8f6ff;
       --gold: #f0c060;
-      --gold-dark: #d4a030;
       --gold-light: #ffe8a0;
       --text-white: #ffffff;
       --text-dim: #a0c8e8;
-      --glass-bg: rgba(1, 10, 26, 0.55);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--deep-ocean);
       color: var(--text-white);
       font-family: 'Raleway', sans-serif;
       overflow-x: hidden;
-      min-height: 100vh;
+      cursor: default;
     }
 
-    /* ===== OCEAN ANIMATED BACKGROUND ===== */
-    .ocean-bg {
+    /* ===== PARTICLES / BUBBLES ===== */
+    #particles {
       position: fixed;
       inset: 0;
+      pointer-events: none;
       z-index: 0;
-      background: radial-gradient(ellipse at 30% 40%, rgba(26,111,212,0.15) 0%, transparent 60%),
-                  radial-gradient(ellipse at 80% 70%, rgba(58,180,242,0.1) 0%, transparent 50%),
-                  linear-gradient(135deg, #010a1a 0%, #03102e 40%, #041a4a 100%);
-    }
-
-    /* Animated wave lines */
-    .ocean-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cpath fill='none' stroke='%233ab4f2' stroke-width='1.5' opacity='0.08' d='M0,200 C200,150 400,250 600,200 C800,150 1000,250 1200,200'/%3E%3Cpath fill='none' stroke='%233ab4f2' stroke-width='1' opacity='0.05' d='M0,300 C200,250 400,350 600,300 C800,250 1000,350 1200,300'/%3E%3Cpath fill='none' stroke='%231a6fd4' stroke-width='1' opacity='0.06' d='M0,400 C200,350 400,450 600,400 C800,350 1000,450 1200,400'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 1200px 800px;
-      animation: waveMove 20s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes waveMove {
-      0% { background-position-x: 0; }
-      100% { background-position-x: 1200px; }
-    }
-
-    /* ===== BUBBLES ===== */
-    .bubbles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
       overflow: hidden;
     }
     .bubble {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(58,180,242,0.2) 0%, rgba(58,180,242,0.05) 70%);
-      animation: bubbleRise linear infinite;
+      background: radial-gradient(circle, rgba(58,180,242,0.35) 0%, transparent 70%);
+      animation: rise linear infinite;
     }
-    @keyframes bubbleRise {
-      0% { transform: translateY(100vh) scale(0.3); opacity: 0; }
-      10% { opacity: 0.6; }
-      90% { opacity: 0.3; }
-      100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    @keyframes rise {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
     }
 
-    /* ===== SHARK LOGO BACKGROUND ===== */
-    .shark-bg {
+    /* ===== ANIMATED OCEAN BACKGROUND ===== */
+    .ocean-bg {
       position: fixed;
-      bottom: 30px;
-      right: 20px;
-      font-size: 180px;
-      opacity: 0.06;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(26,109,212,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(10,58,143,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(4,26,94,0.4) 0%, transparent 60%),
+        linear-gradient(180deg, #010820 0%, #020d2e 40%, #041a5e 100%);
+    }
+    .ocean-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0px,
+          transparent 60px,
+          rgba(58,180,242,0.03) 60px,
+          rgba(58,180,242,0.03) 61px
+        );
+    }
+
+    /* ===== WAVES ===== */
+    .waves-svg {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
       pointer-events: none;
       z-index: 1;
-      transform: scaleX(-1);
+      opacity: 0.25;
+    }
+    .wave-path { animation: waveAnim 8s ease-in-out infinite; transform-origin: bottom center; }
+    .wave-path:nth-child(2) { animation-duration: 11s; animation-direction: reverse; opacity: 0.6; }
+    .wave-path:nth-child(3) { animation-duration: 14s; opacity: 0.4; }
+    @keyframes waveAnim {
+      0%, 100% { d: path("M0,80 C200,20 400,140 600,80 C800,20 1000,140 1200,80 L1200,200 L0,200 Z"); }
+      50%       { d: path("M0,120 C200,60 400,180 600,120 C800,60 1000,180 1200,120 L1200,200 L0,200 Z"); }
     }
 
-    /* ===== MAIN LAYOUT ===== */
+    /* ===== LAYOUT ===== */
     .wrapper {
       position: relative;
-      z-index: 10;
-      max-width: 1200px;
+      z-index: 2;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ===== NAVIGATION ===== */
+    /* ===== NAV ===== */
     nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 16px 32px;
+      padding: 18px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      background: rgba(1, 10, 26, 0.75);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(58,180,242,0.2);
+      background: rgba(1, 8, 32, 0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(58,180,242,0.15);
     }
-    .logo {
+    .nav-logo {
       font-family: 'Dancing Script', cursive;
       font-size: 2rem;
-      font-weight: 700;
       color: var(--neon-white);
-      text-shadow: 0 0 20px rgba(58,180,242,0.8), 0 0 40px rgba(58,180,242,0.4);
+      text-shadow: 0 0 18px rgba(58,180,242,0.9), 0 0 40px rgba(58,180,242,0.4);
       letter-spacing: 1px;
     }
-    .nav-menu {
+    .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 36px;
       list-style: none;
-      flex-wrap: wrap;
     }
-    .nav-menu a {
+    .nav-links a {
       color: var(--text-dim);
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      transition: all 0.3s;
+      transition: color 0.3s, text-shadow 0.3s;
     }
-    .nav-menu a:hover {
+    .nav-links a:hover {
       color: var(--neon-blue);
-      text-shadow: 0 0 10px rgba(58,180,242,0.6);
-    }
-    .lang-switch {
-      display: flex;
-      gap: 8px;
-      background: rgba(58,180,242,0.12);
-      padding: 6px 14px;
-      border-radius: 40px;
-      backdrop-filter: blur(8px);
-    }
-    .lang-btn {
-      background: none;
-      border: none;
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 12px;
-      border-radius: 30px;
-      transition: 0.2s;
-      font-family: 'Raleway', sans-serif;
-    }
-    .lang-btn.active {
-      background: var(--neon-blue);
-      color: var(--deep-ocean);
-      box-shadow: 0 0 12px rgba(58,180,242,0.5);
+      text-shadow: 0 0 10px rgba(58,180,242,0.7);
     }
 
-    /* ===== HERO SECTION ===== */
+    /* ===== HERO ===== */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -184,294 +154,367 @@
       justify-content: center;
       text-align: center;
       padding: 100px 24px 60px;
+      position: relative;
     }
     .hero-inner { position: relative; }
-    .hero-glow {
+
+    /* Glowing oval behind logo text */
+    .hero-glow-oval {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 550px;
-      height: 240px;
-      background: radial-gradient(ellipse, rgba(58,180,242,0.2) 0%, transparent 70%);
-      filter: blur(40px);
-      animation: glowPulse 4s ease-in-out infinite;
+      width: 500px;
+      height: 220px;
+      background: radial-gradient(ellipse, rgba(58,180,242,0.25) 0%, transparent 70%);
+      filter: blur(30px);
+      animation: pulseGlow 4s ease-in-out infinite;
       pointer-events: none;
     }
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+      50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.1); }
     }
+
+    /* Swordfish decoration */
+    .hero-fish {
+      position: absolute;
+      left: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 220px;
+      opacity: 0.35;
+      animation: fishFloat 6s ease-in-out infinite;
+    }
+    .hero-octopus {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 160px;
+      opacity: 0.3;
+      animation: fishFloat 7s ease-in-out infinite reverse;
+    }
+    @keyframes fishFloat {
+      0%, 100% { transform: translateY(-50%) rotate(-3deg); }
+      50%       { transform: translateY(calc(-50% - 15px)) rotate(3deg); }
+    }
+
     .hero-title {
       font-family: 'Dancing Script', cursive;
-      font-size: clamp(4rem, 12vw, 8rem);
+      font-size: clamp(4rem, 10vw, 8rem);
       color: #fff;
-      text-shadow: 0 0 25px rgba(58,180,242,0.9), 0 0 60px rgba(58,180,242,0.5), 0 0 100px rgba(58,180,242,0.2);
-      animation: titleGlow 4s ease-in-out infinite;
+      line-height: 1;
+      text-shadow:
+        0 0 20px rgba(58,180,242,1),
+        0 0 60px rgba(58,180,242,0.7),
+        0 0 120px rgba(58,180,242,0.3);
+      animation: titleFlicker 5s ease-in-out infinite;
+      position: relative;
     }
-    @keyframes titleGlow {
-      0%, 100% { text-shadow: 0 0 25px rgba(58,180,242,0.9), 0 0 60px rgba(58,180,242,0.5); }
-      50% { text-shadow: 0 0 35px rgba(58,180,242,1), 0 0 90px rgba(58,180,242,0.7); }
+    @keyframes titleFlicker {
+      0%, 92%, 100% { opacity: 1; }
+      93%            { opacity: 0.85; }
+      95%            { opacity: 1; }
     }
-    .hero-badge {
+
+    .hero-sub {
+      margin-top: 10px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 6px;
+      color: var(--neon-white);
+      text-transform: uppercase;
+      font-weight: 300;
+      opacity: 0.85;
+    }
+    .hero-arabic {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--neon-white);
+      opacity: 0.85;
+      margin-right: 8px;
+    }
+    .hero-sub-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 8px;
     }
-    .hero-badge span {
+    .dot-divider {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      box-shadow: 0 0 8px var(--neon-blue);
+    }
+
+    .hero-tagline {
+      margin-top: 28px;
       font-size: 1rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+      color: var(--text-dim);
       font-weight: 300;
-      color: var(--neon-white);
+      letter-spacing: 1px;
+      font-style: italic;
     }
-    .stars {
-      margin-top: 20px;
-    }
-    .stars i {
-      color: var(--gold);
-      font-size: 0.9rem;
-      margin: 0 2px;
-      text-shadow: 0 0 8px rgba(240,192,96,0.5);
-    }
+
     .hero-cta {
+      margin-top: 42px;
       display: inline-block;
-      margin-top: 40px;
-      padding: 12px 38px;
+      padding: 14px 42px;
       background: transparent;
       border: 1.5px solid var(--neon-blue);
       color: var(--neon-blue);
-      font-size: 0.8rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 3px;
       text-transform: uppercase;
       text-decoration: none;
-      transition: all 0.3s;
-      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.4s;
+      box-shadow: 0 0 18px rgba(58,180,242,0.2), inset 0 0 18px rgba(58,180,242,0.05);
     }
     .hero-cta:hover {
       background: rgba(58,180,242,0.12);
-      box-shadow: 0 0 25px rgba(58,180,242,0.4);
+      box-shadow: 0 0 35px rgba(58,180,242,0.5), inset 0 0 25px rgba(58,180,242,0.1);
       color: #fff;
     }
 
-    /* ===== SECTION STYLES ===== */
-    section {
-      padding: 70px 0;
-    }
-    .section-title {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-    .section-title h2 {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
-      color: var(--neon-white);
-      text-shadow: 0 0 20px rgba(58,180,242,0.5);
-    }
-    .section-title p {
-      font-size: 0.75rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-top: 8px;
-    }
-    .divider-wave {
+    /* ===== DIVIDER ===== */
+    .divider {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 15px;
-      margin: 30px auto 50px;
-      max-width: 400px;
+      gap: 18px;
+      margin: 60px auto;
+      max-width: 500px;
     }
-    .divider-wave .line {
+    .divider-line {
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
     }
-    .divider-wave i {
+    .divider-icon {
+      font-size: 1.4rem;
       color: var(--neon-blue);
-      font-size: 1.2rem;
+      text-shadow: 0 0 12px var(--neon-blue);
     }
 
-    /* ===== MENU GRID ===== */
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-title h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--neon-white);
+      text-shadow: 0 0 20px rgba(58,180,242,0.6), 0 0 50px rgba(58,180,242,0.25);
+    }
+    .section-title p {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    /* ===== MENU SECTION ===== */
+    #menu {
+      padding: 80px 0 100px;
+      position: relative;
+    }
+    #menu::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(58,180,242,0.4), transparent);
+    }
+
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 28px;
     }
+
     .menu-card {
-      background: linear-gradient(135deg, rgba(4,26,94,0.45) 0%, rgba(2,13,46,0.75) 100%);
-      backdrop-filter: blur(4px);
+      background: linear-gradient(135deg, rgba(4,26,94,0.5) 0%, rgba(2,13,46,0.8) 100%);
       border: 1px solid rgba(58,180,242,0.15);
-      border-radius: 16px;
+      border-radius: 4px;
       overflow: hidden;
-      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(58,180,242,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s;
     }
     .menu-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(58,180,242,0.4);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(58,180,242,0.15);
+      border-color: rgba(58,180,242,0.5);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 25px rgba(58,180,242,0.15);
     }
+    .menu-card:hover::before { opacity: 1; }
+
+    /* Gold accent top bar */
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .menu-card:hover::after { opacity: 1; }
+
+    /* Image styling */
     .card-img {
       width: 100%;
       aspect-ratio: 4/3;
-      background: linear-gradient(135deg, #0a2a4a, #041a3a);
+      background: linear-gradient(135deg, rgba(10,58,143,0.6) 0%, rgba(4,26,94,0.8) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      overflow: hidden;
     }
-    .card-img-placeholder {
-      text-align: center;
-      color: rgba(160,200,232,0.4);
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
     }
-    .card-img-placeholder i {
-      font-size: 3rem;
-      margin-bottom: 8px;
-      display: block;
+    .menu-card:hover .card-img img {
+      transform: scale(1.05);
     }
-    .card-img-placeholder span {
-      font-size: 0.7rem;
-      letter-spacing: 2px;
+    .card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(58,180,242,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(26,109,212,0.1) 0%, transparent 40%);
+      pointer-events: none;
     }
+
     .card-body {
-      padding: 20px;
+      padding: 22px 24px 26px;
     }
     .card-name {
-      font-size: 1.2rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--neon-white);
-      font-family: 'Raleway', sans-serif;
+      letter-spacing: 0.5px;
     }
     .card-price {
       margin-top: 10px;
       display: flex;
       align-items: baseline;
-      gap: 5px;
+      gap: 6px;
     }
     .price-amount {
-      font-size: 1.6rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--gold);
+      text-shadow: 0 0 12px rgba(240,192,96,0.5);
     }
     .price-currency {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--gold-light);
+      opacity: 0.7;
+      letter-spacing: 1px;
     }
-    .menu-note {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      font-style: italic;
-    }
-
-    /* ===== ABOUT SECTION ===== */
-    .about-content {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-      line-height: 1.8;
-      font-size: 1rem;
-      color: var(--text-dim);
+    .card-divider {
+      margin-top: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(58,180,242,0.3), transparent);
     }
 
-    /* ===== GALLERY ===== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+    /* ===== MAP SECTION ===== */
+    #location {
+      padding: 80px 0 100px;
+      position: relative;
     }
-    .gallery-item {
-      background: rgba(4,26,94,0.3);
-      border-radius: 16px;
-      aspect-ratio: 1/1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(58,180,242,0.15);
-      transition: 0.3s;
+    .map-container {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(58,180,242,0.2);
+      box-shadow: 0 0 60px rgba(0,0,0,0.6), 0 0 30px rgba(58,180,242,0.08);
+      position: relative;
     }
-    .gallery-item i {
-      font-size: 3rem;
-      color: rgba(58,180,242,0.4);
+    .map-container iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      display: block;
+      filter: hue-rotate(180deg) invert(0.9) saturate(0.6);
     }
-    .gallery-item:hover {
-      border-color: rgba(58,180,242,0.4);
-      background: rgba(58,180,242,0.05);
+    .map-overlay-label {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: rgba(2,13,46,0.85);
+      border: 1px solid rgba(58,180,242,0.3);
+      padding: 10px 18px;
+      border-radius: 3px;
+      backdrop-filter: blur(10px);
     }
-
-    /* ===== CONTACT SECTION ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      text-align: center;
-    }
-    .contact-card {
-      background: rgba(4,26,94,0.3);
-      backdrop-filter: blur(8px);
-      padding: 28px 20px;
-      border-radius: 20px;
-      border: 1px solid rgba(58,180,242,0.15);
-    }
-    .contact-card i {
-      font-size: 2.2rem;
-      color: var(--neon-blue);
-      margin-bottom: 15px;
-    }
-    .contact-card h3 {
-      font-size: 1rem;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .contact-card p, .contact-card a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-    .map-link {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 25px;
-      background: transparent;
-      border: 1px solid var(--neon-blue);
-      color: var(--neon-blue);
-      text-decoration: none;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      transition: 0.3s;
-    }
-    .map-link:hover {
-      background: rgba(58,180,242,0.1);
+    .map-overlay-label span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: var(--neon-white);
+      text-shadow: 0 0 10px rgba(58,180,242,0.6);
     }
 
     /* ===== FOOTER ===== */
     footer {
-      background: rgba(1, 10, 26, 0.9);
-      border-top: 1px solid rgba(58,180,242,0.1);
-      padding: 50px 24px 30px;
+      background: rgba(1, 8, 32, 0.9);
+      border-top: 1px solid rgba(58,180,242,0.12);
+      padding: 48px 40px;
       text-align: center;
+      position: relative;
     }
     .footer-logo {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.5rem;
+      font-size: 2.6rem;
       color: var(--neon-white);
+      text-shadow: 0 0 20px rgba(58,180,242,0.7), 0 0 50px rgba(58,180,242,0.3);
+      display: block;
+      margin-bottom: 8px;
     }
-    .footer-copy {
-      margin-top: 20px;
-      font-size: 0.7rem;
+    .footer-sub {
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+    .footer-bottom {
+      margin-top: 36px;
+      font-size: 0.72rem;
       color: rgba(160,200,232,0.3);
+      letter-spacing: 1px;
     }
 
-    /* ===== REVEAL ANIMATION ===== */
+    /* ===== SCROLL REVEAL ===== */
     .reveal {
       opacity: 0;
-      transform: translateY(35px);
+      transform: translateY(40px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
     .reveal.visible {
@@ -479,283 +522,362 @@
       transform: translateY(0);
     }
 
-    /* ===== RTL FOR ARABIC ===== */
-    body[data-lang="ar"] .fr-text { display: none; }
-    body[data-lang="fr"] .ar-text { display: none; }
-    body[data-lang="ar"] .ar-text { display: inline-block; }
-    body[data-lang="ar"] .section-title p, 
-    body[data-lang="ar"] .about-content,
-    body[data-lang="ar"] .contact-card p {
-      font-family: 'Tajawal', sans-serif;
+    /* ===== MOBILE ===== */
+    @media (max-width: 680px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.72rem; letter-spacing: 1px; }
+      .hero-fish, .hero-octopus { display: none; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card-body { padding: 14px 16px 18px; }
     }
-
-    @media (max-width: 768px) {
-      .wrapper { padding: 0 16px; }
-      nav { padding: 12px 20px; }
-      .nav-menu { gap: 16px; }
-      .nav-menu a { font-size: 0.7rem; letter-spacing: 1px; }
-      section { padding: 50px 0; }
-      .menu-grid { gap: 16px; }
+    @media (max-width: 420px) {
+      .menu-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-lang="fr">
+<body>
 
+  <!-- Ocean background layers -->
   <div class="ocean-bg"></div>
-  <div class="bubbles" id="bubbles"></div>
-  <div class="shark-bg">🦈</div>
+  <div id="particles"></div>
 
+  <!-- Animated waves at bottom -->
+  <svg class="waves-svg" viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="wave-path" fill="rgba(58,180,242,0.5)"
+      d="M0,80 C200,20 400,140 600,80 C800,20 1000,140 1200,80 L1200,200 L0,200 Z"/>
+    <path class="wave-path" fill="rgba(26,109,212,0.4)"
+      d="M0,100 C250,40 450,160 700,100 C900,40 1100,160 1200,100 L1200,200 L0,200 Z"/>
+    <path class="wave-path" fill="rgba(4,26,94,0.6)"
+      d="M0,120 C300,70 500,170 800,120 C1000,70 1150,160 1200,120 L1200,200 L0,200 Z"/>
+  </svg>
+
+  <!-- NAV -->
   <nav>
-    <div class="logo">La Vague</div>
-    <ul class="nav-menu">
-      <li><a href="#home" class="fr-text">Accueil</a><a href="#home" class="ar-text">الرئيسية</a></li>
-      <li><a href="#menu" class="fr-text">Menu</a><a href="#menu" class="ar-text">القائمة</a></li>
-      <li><a href="#about" class="fr-text">À propos</a><a href="#about" class="ar-text">عن المطعم</a></li>
-      <li><a href="#gallery" class="fr-text">Galerie</a><a href="#gallery" class="ar-text">معرض</a></li>
-      <li><a href="#contact" class="fr-text">Contact</a><a href="#contact" class="ar-text">اتصل</a></li>
+    <span class="nav-logo">La Vague</span>
+    <ul class="nav-links">
+      <li><a href="#hero">Accueil</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#location">Localisation</a></li>
     </ul>
-    <div class="lang-switch">
-      <button class="lang-btn active" data-lang="fr">FR</button>
-      <button class="lang-btn" data-lang="ar">AR</button>
-    </div>
   </nav>
 
-  <main>
-    <!-- HOME / HERO -->
-    <section id="home" class="hero">
-      <div class="wrapper">
-        <div class="hero-inner">
-          <div class="hero-glow"></div>
-          <h1 class="hero-title">La Vague</h1>
-          <div class="hero-badge">
-            <span class="fr-text">Restaurant de la Mer</span>
-            <span class="ar-text">مطعم البحر</span>
-          </div>
-          <div class="stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-          <p class="fr-text" style="margin-top: 20px; color: #a0c8e8;">Fraîcheur · Saveur · Excellence</p>
-          <p class="ar-text" style="margin-top: 20px; color: #a0c8e8;">نضارة · طعم · تميز</p>
-          <a href="#menu" class="hero-cta fr-text">Découvrir le Menu</a>
-          <a href="#menu" class="hero-cta ar-text">اكتشف القائمة</a>
-        </div>
-      </div>
-    </section>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrapper">
+      <div class="hero-inner">
+        <!-- SVG Swordfish left -->
+        <svg class="hero-fish" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#3ab4f2" stroke-width="1.5" fill="none" opacity="0.9">
+            <ellipse cx="160" cy="110" rx="100" ry="32" fill="rgba(10,58,143,0.3)" stroke="#3ab4f2"/>
+            <path d="M60,110 L5,80" stroke-width="2.5"/>
+            <path d="M255,110 C275,85 290,70 300,60 M255,110 C275,130 290,148 300,160"/>
+            <path d="M130,78 C140,40 170,30 185,78"/>
+            <path d="M155,110 C160,140 175,155 190,148"/>
+            <circle cx="80" cy="106" r="5" fill="#3ab4f2"/>
+            <path d="M130,80 L125,140" opacity="0.4"/>
+            <path d="M155,78 L150,142" opacity="0.4"/>
+            <path d="M180,80 L175,140" opacity="0.4"/>
+          </g>
+        </svg>
 
-    <!-- MENU SECTION -->
-    <section id="menu">
-      <div class="wrapper">
-        <div class="divider-wave">
-          <div class="line"></div>
-          <i class="fas fa-fish"></i>
-          <div class="line"></div>
-        </div>
-        <div class="section-title reveal">
-          <h2 class="fr-text">Notre Menu</h2>
-          <h2 class="ar-text">قائمتنا</h2>
-          <p>✦ Poisson frais quotidien ✦</p>
-        </div>
-        <div class="menu-grid" id="menuGrid"></div>
-        <div class="menu-note fr-text">* Dorade sauvage et Loupe de mer : vendus au poids</div>
-        <div class="menu-note ar-text">* الدورادا البرية ولبوس البحر: تباع حسب الوزن</div>
-      </div>
-    </section>
+        <!-- SVG Octopus right -->
+        <svg class="hero-octopus" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#3ab4f2" stroke-width="1.4" fill="none" opacity="0.9">
+            <ellipse cx="100" cy="70" rx="55" ry="48" fill="rgba(10,58,143,0.3)" stroke="#3ab4f2"/>
+            <circle cx="85" cy="65" r="7" fill="rgba(58,180,242,0.4)"/>
+            <circle cx="115" cy="65" r="7" fill="rgba(58,180,242,0.4)"/>
+            <path d="M60,105 C45,130 30,150 35,180 C38,200 50,210 45,220" stroke-linecap="round"/>
+            <path d="M75,112 C65,140 60,165 70,190 C75,205 88,210 85,222" stroke-linecap="round"/>
+            <path d="M90,115 C88,145 90,170 100,195" stroke-linecap="round"/>
+            <path d="M105,115 C108,145 115,170 125,195" stroke-linecap="round"/>
+            <path d="M118,112 C128,140 138,165 132,190" stroke-linecap="round"/>
+            <path d="M132,105 C148,130 165,150 160,180" stroke-linecap="round"/>
+            <circle cx="50" cy="145" r="2.5" fill="rgba(58,180,242,0.4)"/>
+            <circle cx="43" cy="165" r="2.5" fill="rgba(58,180,242,0.4)"/>
+            <circle cx="125" cy="145" r="2.5" fill="rgba(58,180,242,0.4)"/>
+          </g>
+        </svg>
 
-    <!-- ABOUT SECTION -->
-    <section id="about">
-      <div class="wrapper">
-        <div class="divider-wave">
-          <div class="line"></div>
-          <i class="fas fa-anchor"></i>
-          <div class="line"></div>
+        <div class="hero-glow-oval"></div>
+        <h1 class="hero-title">La Vague</h1>
+        <div class="hero-sub-row">
+          <span class="hero-sub">Restaurant</span>
+          <span class="dot-divider"></span>
+          <span class="hero-arabic">مطعم</span>
         </div>
-        <div class="section-title reveal">
-          <h2 class="fr-text">À propos</h2>
-          <h2 class="ar-text">عن المطعم</h2>
-        </div>
-        <div class="about-content reveal">
-          <p class="fr-text">Depuis plus d'une décennie, La Vague incarne la passion des produits de la mer. Notre équipe sélectionne chaque jour le meilleur des côtes méditerranéennes. Entre tradition et créativité, chaque assiette raconte une histoire d'amour pour l'océan. Venez vivre une expérience unique où la fraîcheur rencontre l'excellence.</p>
-          <p class="ar-text">لأكثر من عقد، تجسّد "لا فاغ" شغف منتجات البحر. يختار فريقنا يومياً أفضل ما تقدمه السواحل المتوسطية. بين التقاليد والإبداع، كل طبق يروي قصة حب للمحيط. تعال وعش تجربة فريدة حيث تلتقي النضارة بالتميز.</p>
-        </div>
+        <!-- النجوم الخمسة تمت إزالتها -->
+        <p class="hero-tagline">Saveurs de la mer · </p>
+        <a href="#menu" class="hero-cta">Voir le Menu</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- GALLERY SECTION -->
-    <section id="gallery">
-      <div class="wrapper">
-        <div class="divider-wave">
-          <div class="line"></div>
-          <i class="fas fa-camera"></i>
-          <div class="line"></div>
-        </div>
-        <div class="section-title reveal">
-          <h2 class="fr-text">Galerie</h2>
-          <h2 class="ar-text">معرض الصور</h2>
-        </div>
-        <div class="gallery-grid">
-          <div class="gallery-item"><i class="fas fa-fish"></i></div>
-          <div class="gallery-item"><i class="fas fa-utensils"></i></div>
-          <div class="gallery-item"><i class="fas fa-water"></i></div>
-          <div class="gallery-item"><i class="fas fa-ship"></i></div>
-        </div>
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <div class="wrapper">
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">⭒</span>
+        <div class="divider-line"></div>
       </div>
-    </section>
+      <div class="section-title reveal">
+        <h2>Notre Menu</h2>
+        <p>Fraîcheur de la mer · </p>
+      </div>
 
-    <!-- CONTACT + MAP SECTION -->
-    <section id="contact">
-      <div class="wrapper">
-        <div class="divider-wave">
-          <div class="line"></div>
-          <i class="fas fa-map-marker-alt"></i>
-          <div class="line"></div>
-        </div>
-        <div class="section-title reveal">
-          <h2 class="fr-text">Contact & Accès</h2>
-          <h2 class="ar-text">الاتصال والموقع</h2>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <i class="fas fa-phone-alt"></i>
-            <h3 class="fr-text">Téléphone</h3>
-            <h3 class="ar-text">الهاتف</h3>
-            <p>+213 5XX XX XX XX</p>
+      <div class="menu-grid">
+
+        <!-- Saumon -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://l.top4top.io/p_3810p29g15.jpg" alt="Saumon">
           </div>
-          <div class="contact-card">
-            <i class="fas fa-envelope"></i>
-            <h3 class="fr-text">Email</h3>
-            <h3 class="ar-text">البريد الإلكتروني</h3>
-            <p>contact@lavague.dz</p>
-          </div>
-          <div class="contact-card">
-            <i class="fas fa-clock"></i>
-            <h3 class="fr-text">Horaires</h3>
-            <h3 class="ar-text">ساعات العمل</h3>
-            <p>Lun-Dim : 12h – 23h</p>
+          <div class="card-body">
+            <div class="card-name">Saumon</div>
+            <div class="card-price">
+              <span class="price-amount">3 000</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
           </div>
         </div>
-        <div style="text-align: center; margin-top: 35px;">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3192.5!2d3.042!3d36.752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sdz!4v1700000000000" width="100%" height="300" style="border:1px solid rgba(58,180,242,0.2); border-radius:16px;" allowfullscreen="" loading="lazy"></iframe>
-          <a href="https://maps.app.goo.gl/fAnynnaCDkPLxE4L9" target="_blank" class="map-link" style="margin-top: 20px; display: inline-block;">
-            <i class="fas fa-external-link-alt"></i> <span class="fr-text">Ouvrir dans Google Maps</span><span class="ar-text">افتح في خرائط جوجل</span>
-          </a>
+
+        <!-- Dorade -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://g.top4top.io/p_3810xbxig5.jpg" alt="Dorade">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Dorade</div>
+            <div class="card-price">
+              <span class="price-amount">1 400</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Espadon -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://h.top4top.io/p_3810fyict6.jpg" alt="Espadon">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Espadon</div>
+            <div class="card-price">
+              <span class="price-amount">2 300</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Rouget et Merlan -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://j.top4top.io/p_3810ghsr33.jpg" alt="Rouget et merlan">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Rouget &amp; Merlan</div>
+            <div class="card-price">
+              <span class="price-amount">1 600</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Loupe de mer -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://j.top4top.io/p_38102lioz8.jpg" alt="Loupe de mer">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Loupe de mer</div>
+            <div class="card-price">
+              <span class="price-amount">1 500</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Crevette royale -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://e.top4top.io/p_3810akjj23.jpg" alt="Crevette royale">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Crevette royale</div>
+            <div class="card-price">
+              <span class="price-amount">2 500</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Mirou -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://k.top4top.io/p_3810ivuz99.jpg" alt="Mirou">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Mirou</div>
+            <div class="card-price">
+              <span class="price-amount">2 800</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Pajoux -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://i.top4top.io/p_3810gw2ft2.jpg" alt="Pajoux">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Pajoux</div>
+            <div class="card-price">
+              <span class="price-amount">1 300</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Chien de mer -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://d.top4top.io/p_381023dn42.jpg" alt="Chien de mer">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Chien de mer</div>
+            <div class="card-price">
+              <span class="price-amount">1 800</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- La lotte -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://i.top4top.io/p_3810bztla7.jpg" alt="La lotte">
+          </div>
+          <div class="card-body">
+            <div class="card-name">La lotte</div>
+            <div class="card-price">
+              <span class="price-amount">1 600</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Calamar -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://c.top4top.io/p_3810nkiwq1.jpg" alt="Calamar">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Calamar</div>
+            <div class="card-price">
+              <span class="price-amount">2 200</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+        <!-- Sardine -->
+        <div class="menu-card reveal">
+          <div class="card-img">
+            <img src="https://k.top4top.io/p_38101z5qz4.jpg" alt="Sardine">
+          </div>
+          <div class="card-body">
+            <div class="card-name">Sardine</div>
+            <div class="card-price">
+              <span class="price-amount">600</span>
+              <span class="price-currency">DA</span>
+            </div>
+            <div class="card-divider"></div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+    </div>
+  </section>
+
+  <!-- LOCATION SECTION -->
+  <section id="location">
+    <div class="wrapper">
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">📍</span>
+        <div class="divider-line"></div>
+      </div>
+      <div class="section-title reveal">
+        <h2>Nous Trouver</h2>
+        <p>Notre emplacement · موقعنا</p>
+      </div>
+      <div class="map-container reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d3.042!3d36.752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb326bf4c0af3%3A0xbc9b4d3c6adf2a4e!2sLa%20Vague%20Restaurant!5e0!3m2!1sfr!2sdz!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="La Vague Restaurant — Carte">
+        </iframe>
+        <div class="map-overlay-label">
+          <span>La Vague Restaurant</span>
         </div>
       </div>
-    </section>
-  </main>
+      <div style="text-align:center; margin-top:22px;">
+        <a href="https://maps.app.goo.gl/t728Cw4gogcKbjdv5" target="_blank" rel="noopener" class="hero-cta">
+          Ouvrir dans Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
 
+  <!-- FOOTER -->
   <footer>
-    <div class="footer-logo">La Vague</div>
-    <div class="footer-copy">© 2025 La Vague Restaurant — Tous droits réservés</div>
+    <span class="footer-logo">La Vague</span>
+    <span class="footer-sub">Restaurant · مطعم</span>
+    <p class="footer-bottom">© 2026 La Vague Restaurant — Tous droits réservés</p>
   </footer>
 
   <script>
-    // ==================== MENU DATA (easily editable) ====================
-    const menuItems = [
-      { name_fr: "Saumon", name_ar: "سلمون", price: "3 000" },
-      { name_fr: "Dorade", name_ar: "دورادا", price: "1 400" },
-      { name_fr: "Espadon", name_ar: "إسبادون", price: "2 300" },
-      { name_fr: "Rouget et merlan", name_ar: "روجي ومرلان", price: "1 600" },
-      { name_fr: "Loupe de mer", name_ar: "لبوس البحر", price: "1 500" },
-      { name_fr: "Crevette royale", name_ar: "جمبري ملكي", price: "2 500" },
-      { name_fr: "Mirou", name_ar: "ميرو", price: "2 800" },
-      { name_fr: "Pajoux", name_ar: "باجو", price: "1 300" },
-      { name_fr: "Chien de mer", name_ar: "كلب البحر", price: "1 800" },
-      { name_fr: "La lotte", name_ar: "اللوط", price: "1 600" },
-      { name_fr: "Calamar", name_ar: "حبار", price: "2 200" },
-      { name_fr: "Sardine", name_ar: "سردين", price: "600" },
-      { name_fr: "Pagre", name_ar: "باجر", price: "—" }
-    ];
-
-    const fishIcons = ["fa-fish", "fa-fish", "fa-fish", "fa-fish", "fa-fish", "fa-shrimp", "fa-fish", "fa-fish", "fa-fish", "fa-fish", "fa-fish", "fa-fish", "fa-fish"];
-
-    function buildMenu() {
-      const container = document.getElementById('menuGrid');
-      if (!container) return;
-      container.innerHTML = '';
-      menuItems.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'menu-card reveal';
-        card.innerHTML = `
-          <div class="card-img">
-            <div class="card-img-placeholder">
-              <i class="fas ${fishIcons[index] || 'fa-fish'}"></i>
-              <span class="fr-text">Photo à venir</span>
-              <span class="ar-text">صورة قريباً</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-name fr-text">${item.name_fr}</div>
-            <div class="card-name ar-text">${item.name_ar}</div>
-            <div class="card-price">
-              <span class="price-amount">${item.price}</span>
-              <span class="price-currency">DA</span>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+    /* ── BUBBLES ── */
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = Math.random() * 60 + 10;
+      b.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        animation-duration:${Math.random()*18+10}s;
+        animation-delay:-${Math.random()*20}s;
+      `;
+      container.appendChild(b);
     }
 
-    // ==================== BUBBLES ====================
-    function createBubbles() {
-      const container = document.getElementById('bubbles');
-      for (let i = 0; i < 35; i++) {
-        const bubble = document.createElement('div');
-        bubble.className = 'bubble';
-        const size = Math.random() * 60 + 8;
-        bubble.style.width = size + 'px';
-        bubble.style.height = size + 'px';
-        bubble.style.left = Math.random() * 100 + '%';
-        bubble.style.animationDuration = Math.random() * 15 + 8 + 's';
-        bubble.style.animationDelay = Math.random() * -20 + 's';
-        bubble.style.opacity = Math.random() * 0.4 + 0.1;
-        container.appendChild(bubble);
-      }
-    }
-
-    // ==================== LANGUAGE SWITCHER ====================
-    function setLanguage(lang) {
-      document.body.setAttribute('data-lang', lang);
-      localStorage.setItem('lavague_lang', lang);
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.getAttribute('data-lang') === lang) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-    }
-
-    // ==================== SCROLL REVEAL ====================
+    /* ── SCROLL REVEAL ── */
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), idx * 50);
-          observer.unobserve(entry.target);
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1 });
-
-    // ==================== INIT ====================
-    buildMenu();
-    createBubbles();
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
-    });
-    const savedLang = localStorage.getItem('lavague_lang');
-    if (savedLang === 'ar') setLanguage('ar');
-    else setLanguage('fr');
-
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    document.querySelectorAll('.nav-menu a').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href').substring(1);
-        const target = document.getElementById(targetId);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
   </script>
+
 </body>
 </html>
